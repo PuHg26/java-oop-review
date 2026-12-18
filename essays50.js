@@ -1265,7 +1265,14 @@ public class Main {
       code1Title: `Cau1.java (${spec.badge})`,
       code1: q1.code,
       code2Title: `Main.java — Lớp ${spec.cls} (${spec.badge})`,
-      code2: buildClassCode(spec)
+      code2: buildClassCode(spec),
+      spec: {
+        q1Key: spec.q1Key,
+        cls: spec.cls,
+        fields: spec.fields,
+        calcName: spec.calcName,
+        mode: spec.mode
+      }
     };
   });
 

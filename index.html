@@ -44,7 +44,11 @@
         </button>
         <button class="nav-item" data-view="essays">
           <span class="nav-icon">💻</span>
-          <span>Đề tự luận & Khung Code</span>
+          <span>50 Đề Thực hành</span>
+        </button>
+        <button class="nav-item" data-view="oral">
+          <span class="nav-icon">🎤</span>
+          <span>Vấn đáp & Sửa code</span>
         </button>
       </nav>
 
@@ -294,11 +298,40 @@
           <div class="topic-content card" id="essayContent"></div>
         </div>
       </section>
+      <!-- View: Oral Exam & Practical Tweaks -->
+      <section class="view" id="view-oral">
+        <div class="page-header">
+          <div>
+            <h1>Vấn đáp & Yêu cầu sửa code Thực hành</h1>
+            <p class="subtitle">Tổng hợp câu hỏi thầy cô hay hỏi khi chấm bài thực hành Java OOP và các mẫu sửa code tại chỗ (sắp xếp, lọc, đổi Min/Max).</p>
+          </div>
+          <div class="header-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="oralFilter" class="select-input" style="width:auto;" onchange="app.renderOral()">
+              <option value="all">Tất cả câu hỏi vấn đáp</option>
+              <option value="code">Hỏi trực tiếp trên Code bài thi</option>
+              <option value="theory">Hỏi lý thuyết OOP cốt lõi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <h2>🛠️ 4 Yêu cầu sửa code tại chỗ hay gặp khi thầy cô chấm Thực hành</h2>
+          </div>
+          <div id="liveTweaksList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;"></div>
+        </div>
+
+        <div class="card-header" style="margin-bottom:12px;">
+          <h2>🎤 Ngân hàng câu hỏi Vấn đáp (Bấm để xem câu trả lời chuẩn)</h2>
+        </div>
+        <div id="oralList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </section>
     </main>
   </div>
 
   <script src="data.js"></script>
   <script src="essays50.js"></script>
+  <script src="oralData.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

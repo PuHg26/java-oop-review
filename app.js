@@ -5,6 +5,7 @@ const app = {
     theme: "dark",
     completedTopics: [],
     completedEssays: [],
+    masteredOral: [],
     masteredFlashcards: [],
     bookmarks: [],
     bestScore: null,
@@ -43,6 +44,7 @@ const app = {
     this.renderFlashcard();
     this.renderTraps();
     this.renderEssays();
+    this.renderOral();
   },
 
   loadState() {
@@ -445,7 +447,7 @@ const app = {
             </div>
           </div>
 
-          <div class="question-text">${this.escapeHtml(q.question)}</div>
+          <div class="question-text">${this.formatInlineCode(q.question)}</div>
 
           ${
             q.code
@@ -457,7 +459,7 @@ const app = {
 
           ${
             showFeedback
-              ? `<div class="explanation-box"><strong>Giải thích:</strong> ${q.explain}</div>`
+              ? `<div class="explanation-box"><strong>Giải thích:</strong> ${this.formatInlineCode(q.explain)}</div>`
               : ""
           }
 
@@ -636,10 +638,10 @@ const app = {
         (t) => `
         <div class="trap-card">
           <div class="trap-title">
-            <span>${t.title}</span>
+            <span>${this.formatInlineCode(t.title)}</span>
             <span class="trap-tag">${t.tag}</span>
           </div>
-          <p style="color:var(--text-muted); font-size:0.92rem;">${t.desc}</p>
+          <p style="color:var(--text-muted); font-size:0.92rem;">${this.formatInlineCode(t.desc)}</p>
         </div>
       `
       )
@@ -727,36 +729,301 @@ const app = {
       <div class="topic-section">
         <h3>Câu 1</h3>
         <p style="margin-bottom:10px;">${this.escapeHtml(item.prompt1)}</p>
-        <div class="code-box">
-          <div class="code-box-header">
-            <span>${item.code1Title}</span>
-            <div class="code-actions">
-              <button class="code-btn" onclick="app.copyCodeBox(this)">Copy Code</button>
+        ${
+          item.spec
+            ? `<div style="margin-bottom:12px;">
+                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 1 để kiểm tra:</label>
+                <textarea id="editor-q1" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 1 vào đây..."></textarea>
+                <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(1)">✅ Kiểm tra Câu 1</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q1')">👁️ Hiện / Ẩn code mẫu Câu 1</button>
+                </div>
+                <div id="check-res-1" class="check-results hidden"></div>
+              </div>`
+            : ""
+        }
+        <div id="sample-q1" class="${item.spec ? "hidden" : ""}">
+          <div class="code-box">
+            <div class="code-box-header">
+              <span>${item.code1Title}</span>
+              <div class="code-actions">
+                <button class="code-btn" onclick="app.copyCodeBox(this)">Copy Code</button>
+              </div>
             </div>
+            <pre><code>${this.escapeHtml(item.code1)}</code></pre>
           </div>
-          <pre><code>${this.escapeHtml(item.code1)}</code></pre>
         </div>
       </div>
 
       <div class="topic-section">
         <h3>Câu 2</h3>
         <p style="margin-bottom:10px;">${this.escapeHtml(item.prompt2)}</p>
-        <div class="code-box">
-          <div class="code-box-header">
-            <span>${item.code2Title}</span>
-            <div class="code-actions">
-              <button class="code-btn" onclick="app.copyCodeBox(this)">Copy Code</button>
+        ${
+          item.spec
+            ? `<div style="margin-bottom:12px;">
+                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 2 (Lớp ${item.spec.cls}) để kiểm tra:</label>
+                <textarea id="editor-q2" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 2 (class ${item.spec.cls} + Main) vào đây..."></textarea>
+                <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(2)">✅ Kiểm tra Câu 2</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q2')">👁️ Hiện / Ẩn code mẫu Câu 2</button>
+                </div>
+                <div id="check-res-2" class="check-results hidden"></div>
+              </div>`
+            : ""
+        }
+        <div id="sample-q2" class="${item.spec ? "hidden" : ""}">
+          <div class="code-box">
+            <div class="code-box-header">
+              <span>${item.code2Title}</span>
+              <div class="code-actions">
+                <button class="code-btn" onclick="app.copyCodeBox(this)">Copy Code</button>
+              </div>
             </div>
+            <pre><code>${this.escapeHtml(item.code2)}</code></pre>
           </div>
-          <pre><code>${this.escapeHtml(item.code2)}</code></pre>
         </div>
       </div>
+    `;
+  },
+
+  handleEditorTab(e) {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const el = e.target;
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.substring(0, start) + "    " + el.value.substring(end);
+      el.selectionStart = el.selectionEnd = start + 4;
+    }
+  },
+
+  checkBalancedBrackets(code) {
+    const cleaned = code
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/"(?:\\.|[^"\\])*"/g, '""')
+      .replace(/'(?:\\.|[^'\\])*'/g, "''");
+    const stack = [];
+    const pairs = { ")": "(", "}": "{", "]": "[" };
+    for (const ch of cleaned) {
+      if (ch === "(" || ch === "{" || ch === "[") stack.push(ch);
+      else if (pairs[ch]) {
+        if (stack.pop() !== pairs[ch]) return false;
+      }
+    }
+    return stack.length === 0;
+  },
+
+  checkUserCode(part) {
+    const item = (window.OOP_DATA.essays || []).find((e) => e.id === this.currentEssayId);
+    if (!item || !item.spec) return;
+    const code = (document.getElementById(`editor-q${part}`)?.value || "").trim();
+    const resEl = document.getElementById(`check-res-${part}`);
+    if (!resEl) return;
+
+    resEl.classList.remove("hidden");
+    if (!code) {
+      resEl.innerHTML = `<div class="check-item fail">❌ Bạn chưa nhập code để kiểm tra.</div>`;
+      return;
+    }
+
+    const checks = [];
+    const addCheck = (ok, okMsg, failMsg) =>
+      checks.push({ status: ok ? "ok" : "fail", text: ok ? `✅ ${okMsg}` : `❌ ${failMsg}` });
+
+    addCheck(
+      this.checkBalancedBrackets(code),
+      "Cân bằng ngoặc {}, (), [] hợp lệ.",
+      "Lỗi cú pháp: Ngoặc {}, () hoặc [] chưa đóng/mở khớp nhau!"
+    );
+    addCheck(
+      /Scanner/.test(code) && /System\.in/.test(code),
+      "Có sử dụng Scanner(System.in) để nhập từ bàn phím.",
+      "Thiếu Scanner(System.in) để nhập dữ liệu."
+    );
+    addCheck(
+      /public\s+static\s+void\s+main\s*\(\s*String/.test(code),
+      "Có hàm main chuẩn `public static void main(String[] args)`.",
+      "Thiếu hàm `public static void main(String[] args)`."
+    );
+
+    if (part === 1) {
+      addCheck(
+        /(for|while)\s*\(/.test(code),
+        "Có sử dụng vòng lặp (for / while) để xử lý.",
+        "Chưa thấy vòng lặp `for` hoặc `while`."
+      );
+      addCheck(
+        /System\.out\.print/.test(code),
+        "Có lệnh hiển thị kết quả ra màn hình.",
+        "Thiếu `System.out.print` / `println` hiển thị kết quả."
+      );
+      if (item.spec.q1Key.startsWith("mang")) {
+        addCheck(
+          /\[\s*\]/.test(code) && /new\s+(int|double|float)/.test(code),
+          "Có khai báo và cấp phát mảng.",
+          "Chưa thấy khai báo cấp phát mảng (`new int[n]` hoặc `new double[n]`)."
+        );
+      }
+    } else {
+      const cls = item.spec.cls;
+      addCheck(
+        new RegExp(`class\\s+${cls}\\b`).test(code),
+        `Đã khai báo đúng tên lớp \`class ${cls}\`.`,
+        `Chưa thấy khai báo \`class ${cls}\` đúng tên đề yêu cầu.`
+      );
+
+      const missingFields = item.spec.fields.filter((f) => !new RegExp(`\\b${f.name}\\b`).test(code));
+      addCheck(
+        missingFields.length === 0,
+        `Có đủ 4 thuộc tính (${item.spec.fields.map((f) => f.name).join(", ")}).`,
+        `Thiếu thuộc tính: ${missingFields.map((f) => f.name).join(", ")}.`
+      );
+
+      addCheck(
+        /private\s+/.test(code),
+        "Có dùng `private` để đóng gói thuộc tính.",
+        "Nên khai báo các thuộc tính là `private` để đảm bảo tính đóng gói."
+      );
+
+      const hasEmptyCtor = new RegExp(`public\\s+${cls}\\s*\\(\\s*\\)`).test(code);
+      const hasParamCtor = new RegExp(`public\\s+${cls}\\s*\\([^)]+\\)`).test(code);
+      addCheck(
+        hasEmptyCtor && hasParamCtor,
+        "Có đủ 2 constructor (không tham số và có tham số).",
+        "Thiếu 1 trong 2 constructor (rỗng hoặc có 4 tham số)."
+      );
+
+      addCheck(
+        /get[A-Z]\w*\s*\(/.test(code) && /set[A-Z]\w*\s*\(/.test(code),
+        "Có các phương thức Getter và Setter.",
+        "Thiếu phương thức Getter hoặc Setter."
+      );
+
+      addCheck(
+        new RegExp(`\\b${item.spec.calcName}\\s*\\(`).test(code),
+        `Có phương thức tính toán \`${item.spec.calcName}()\`.`,
+        `Chưa thấy phương thức \`${item.spec.calcName}()\`.`
+      );
+
+      addCheck(
+        /\bnhap\s*\(/.test(code) && /\bhienThi\s*\(/.test(code),
+        "Có phương thức `nhap()` và `hienThi()`.",
+        "Thiếu phương thức `nhap()` hoặc `hienThi()`."
+      );
+
+      addCheck(
+        new RegExp(`new\\s+${cls}\\s*\\[\\s*3\\s*\\]`).test(code),
+        `Trong main có tạo mảng 3 đối tượng \`new ${cls}[3]\`.`,
+        `Chưa thấy khai báo mảng 3 phần tử \`new ${cls}[3]\` trong main.`
+      );
+
+      if (/next(Int|Float|Double)\s*\(\s*\)/.test(code) && /nextLine\s*\(\s*\)/.test(code)) {
+        checks.push({
+          status: "warn",
+          text: "⚠️ Cảnh báo trôi lệnh: Bạn đang dùng `nextInt()/nextFloat()` chung với `nextLine()`. Hãy dùng `Integer.parseInt(sc.nextLine())` / `Float.parseFloat(sc.nextLine())`!"
+        });
+      }
+    }
+
+    const total = checks.filter((c) => c.status !== "warn").length;
+    const passed = checks.filter((c) => c.status === "ok").length;
+    const pct = Math.round((passed / total) * 100);
+
+    resEl.innerHTML = `
+      <div style="font-weight:700; margin-bottom:10px;">
+        Kết quả kiểm tra: ${passed} / ${total} tiêu chí đạt (${pct}%)
+      </div>
+      ${checks
+        .map((c) => `<div class="check-item ${c.status}">${this.formatInlineCode(c.text)}</div>`)
+        .join("")}
     `;
   },
 
   selectEssay(id) {
     this.currentEssayId = id;
     this.renderEssays();
+  },
+
+  /* ================= ORAL EXAM & LIVE TWEAKS ================= */
+  toggleOralMaster(id) {
+    if (!Array.isArray(this.state.masteredOral)) this.state.masteredOral = [];
+    const idx = this.state.masteredOral.indexOf(id);
+    if (idx === -1) this.state.masteredOral.push(id);
+    else this.state.masteredOral.splice(idx, 1);
+    this.saveState();
+    this.renderOral();
+  },
+
+  toggleOralAnswer(id) {
+    const el = document.getElementById(`oral-ans-${id}`);
+    if (el) el.classList.toggle("hidden");
+  },
+
+  renderOral() {
+    const tweaksEl = document.getElementById("liveTweaksList");
+    const oralEl = document.getElementById("oralList");
+    if (!tweaksEl || !oralEl) return;
+
+    const tweaks = window.OOP_DATA.liveTweaks || [];
+    tweaksEl.innerHTML = tweaks
+      .map(
+        (t) => `
+        <div class="trap-card" style="min-width:0;">
+          <div class="trap-title">${t.title}</div>
+          <p class="muted" style="margin:6px 0 10px; font-size:0.86rem;">${t.desc}</p>
+          <div class="code-box" style="margin:0;">
+            <div class="code-box-header">
+              <span>Mẫu sửa code</span>
+              <button class="code-btn" onclick="app.copyCodeBox(this)">Copy</button>
+            </div>
+            <pre><code>${this.escapeHtml(t.code)}</code></pre>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    const filter = document.getElementById("oralFilter")?.value || "all";
+    const questions = (window.OOP_DATA.oralQuestions || []).filter(
+      (q) => filter === "all" || q.type === filter
+    );
+    const mastered = this.state.masteredOral || [];
+
+    oralEl.innerHTML = questions
+      .map((q, idx) => {
+        const isDone = mastered.includes(q.id);
+        const tag = q.type === "code" ? "Hỏi trên Code" : "Lý thuyết OOP";
+        const ansHtml = this.formatInlineCode(q.answer)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\n/g, "<br>");
+        return `
+          <div class="card" style="padding:16px 18px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:220px;">
+                <span class="trap-tag" style="margin-bottom:6px; display:inline-block;">Câu ${idx + 1} • ${tag}</span>
+                <div style="font-weight:700; font-size:1rem;">${this.formatInlineCode(q.question)}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-shrink:0;">
+                <button class="btn-secondary" style="padding:7px 12px; font-size:0.84rem;" onclick="app.toggleOralAnswer('${q.id}')">
+                  👁️ Xem gợi ý trả lời
+                </button>
+                <button class="btn-success ${isDone ? "active" : ""}" style="padding:7px 12px; font-size:0.84rem;" onclick="app.toggleOralMaster('${q.id}')">
+                  ${isDone ? "✓ Đã thuộc" : "Đánh dấu thuộc"}
+                </button>
+              </div>
+            </div>
+            <div id="oral-ans-${q.id}" class="explanation-box hidden" style="margin-top:12px;">
+              ${ansHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  },
+
+  formatInlineCode(str) {
+    return this.escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
   },
 
   escapeHtml(str) {
