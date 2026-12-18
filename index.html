@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java OOP — Ôn Thi Học Kì</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">☕</div>
+        <div>
+          <div class="brand-title">Java OOP</div>
+          <div class="brand-sub">Ôn thi học kì</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="theory">
+          <span class="nav-icon">📘</span>
+          <span>Lý thuyết trọng tâm</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">📝</span>
+          <span>Trắc nghiệm & Thi thử</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🗂️</span>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-item" data-view="traps">
+          <span class="nav-icon">⚠️</span>
+          <span>Bẫy đề thi & Cheat Sheet</span>
+        </button>
+        <button class="nav-item" data-view="essays">
+          <span class="nav-icon">💻</span>
+          <span>Đề tự luận & Khung Code</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress-card">
+          <div class="mini-progress-header">
+            <span>Tiến độ ôn tập</span>
+            <span id="sidebarProgressPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn-ghost theme-toggle" id="themeToggle" title="Đổi giao diện Sáng/Tối">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Giao diện sáng</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="menuToggle" aria-label="Mở menu">☰</button>
+      <div class="mobile-brand">☕ Java OOP — Ôn Thi Học Kì</div>
+      <button class="icon-btn" id="mobileThemeToggle" aria-label="Đổi giao diện">🌓</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- View: Dashboard -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Chào mừng bạn đến với Java OOP Review</h1>
+            <p class="subtitle">Hệ thống ôn tập trọng tâm, dự đoán output code và luyện đề thi học kì Lập trình Hướng đối tượng.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-primary" onclick="app.navigate('quiz'); app.startMockExam()">⚡ Làm đề thi thử (20 câu)</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Chuyên đề đã học</div>
+            <div class="stat-value" id="statTopics">0 / 6</div>
+            <div class="stat-hint">Lý thuyết & ví dụ code</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Điểm thi thử cao nhất</div>
+            <div class="stat-value" id="statBestScore">--</div>
+            <div class="stat-hint" id="statAttempts">Chưa có lượt thi nào</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Flashcard đã thuộc</div>
+            <div class="stat-value" id="statFlashcards">0 / 0</div>
+            <div class="stat-hint">Ghi nhớ khái niệm & từ khóa</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Câu hỏi đã đánh dấu</div>
+            <div class="stat-value" id="statBookmarks">0</div>
+            <div class="stat-hint">Xem lại câu hay sai</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Lộ trình ôn tập đề xuất</h2>
+              <button class="btn-text" onclick="app.resetProgress()">Đặt lại tiến độ</button>
+            </div>
+            <div class="roadmap-list" id="roadmapList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Tác vụ nhanh</h2>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-action-btn" onclick="app.navigate('theory')">
+                <span class="qa-icon">📘</span>
+                <div>
+                  <div class="qa-title">Học lý thuyết & Output code</div>
+                  <div class="qa-desc">6 chuyên đề cốt lõi kèm bảng so sánh</div>
+                </div>
+              </button>
+              <button class="quick-action-btn" onclick="app.navigate('quiz')">
+                <span class="qa-icon">🎯</span>
+                <div>
+                  <div class="qa-title">Luyện tập theo chuyên đề</div>
+                  <div class="qa-desc">Chấm điểm ngay + giải thích chi tiết</div>
+                </div>
+              </button>
+              <button class="quick-action-btn" onclick="app.navigate('flashcards')">
+                <span class="qa-icon">⚡</span>
+                <div>
+                  <div class="qa-title">Ôn nhanh Flashcards</div>
+                  <div class="qa-desc">Nhấn Space để lật thẻ ghi nhớ</div>
+                </div>
+              </button>
+              <button class="quick-action-btn" onclick="app.navigate('traps')">
+                <span class="qa-icon">⚠️</span>
+                <div>
+                  <div class="qa-title">Xem 12 bẫy hay gặp trong đề</div>
+                  <div class="qa-desc">Tránh mất điểm oan câu trắc nghiệm</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Theory -->
+      <section class="view" id="view-theory">
+        <div class="page-header">
+          <div>
+            <h1>Lý thuyết trọng tâm Java OOP</h1>
+            <p class="subtitle">Chọn chuyên đề bên dưới để xem tóm tắt, bảng so sánh và ví dụ dự đoán kết quả chạy.</p>
+          </div>
+        </div>
+
+        <div class="theory-layout">
+          <div class="topic-tabs" id="topicTabs"></div>
+          <div class="topic-content card" id="topicContent"></div>
+        </div>
+      </section>
+
+      <!-- View: Quiz -->
+      <section class="view" id="view-quiz">
+        <div class="page-header">
+          <div>
+            <h1>Trắc nghiệm & Đề thi thử</h1>
+            <p class="subtitle">Luyện tập từng phần có giải thích ngay, hoặc thi thử tính giờ như thi thật.</p>
+          </div>
+        </div>
+
+        <div id="quizSetup" class="quiz-setup-grid">
+          <div class="card">
+            <h2>🎯 Luyện tập theo chủ đề</h2>
+            <p class="muted">Chọn chủ đề muốn ôn, xem đáp án và giải thích chi tiết sau mỗi câu.</p>
+            <div class="form-group">
+              <label for="practiceTopic">Chủ đề:</label>
+              <select id="practiceTopic" class="select-input">
+                <option value="all">Tất cả chủ đề</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="practiceFilter">Bộ lọc:</label>
+              <select id="practiceFilter" class="select-input">
+                <option value="all">Tất cả câu hỏi</option>
+                <option value="bookmarked">Chỉ câu đã đánh dấu ⭐</option>
+              </select>
+            </div>
+            <button class="btn-primary full-width" onclick="app.startPractice()">Bắt đầu luyện tập</button>
+          </div>
+
+          <div class="card highlight-card">
+            <h2>⏱️ Đề thi thử tổng hợp</h2>
+            <p class="muted">20 câu ngẫu nhiên phủ đều 6 chuyên đề, thời gian 25 phút. Chấm điểm sau khi nộp bài.</p>
+            <ul class="exam-rules">
+              <li>✅ Trộn ngẫu nhiên từ ngân hàng câu hỏi</li>
+              <li>✅ Có bảng điều hướng câu hỏi & gắn cờ xem lại</li>
+              <li>✅ Lưu điểm cao nhất vào thống kê cá nhân</li>
+            </ul>
+            <button class="btn-primary full-width" onclick="app.startMockExam()">Bắt đầu thi thử ngay</button>
+          </div>
+        </div>
+
+        <div id="quizRunner" class="hidden"></div>
+        <div id="quizResult" class="hidden"></div>
+      </section>
+
+      <!-- View: Flashcards -->
+      <section class="view" id="view-flashcards">
+        <div class="page-header">
+          <div>
+            <h1>Flashcards ghi nhớ nhanh</h1>
+            <p class="subtitle">Nhấn vào thẻ hoặc phím <kbd>Space</kbd> để lật thẻ. Dùng <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ.</p>
+          </div>
+          <div class="header-actions">
+            <select id="flashcardFilter" class="select-input" onchange="app.renderFlashcard()">
+              <option value="all">Tất cả thẻ</option>
+              <option value="unmastered">Chưa thuộc</option>
+              <option value="mastered">Đã thuộc</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard-counter" id="flashcardCounter">1 / 1</div>
+          <div class="flashcard" id="flashcardCard" onclick="app.flipFlashcard()">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span class="fc-badge" id="fcTopic">OOP</span>
+                <div class="fc-question" id="fcFront">Câu hỏi</div>
+                <div class="fc-hint">Nhấn để xem câu trả lời</div>
+              </div>
+              <div class="flashcard-back">
+                <span class="fc-badge">Đáp án</span>
+                <div class="fc-answer" id="fcBack">Trả lời</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button class="btn-secondary" onclick="app.prevFlashcard()">← Thẻ trước</button>
+            <button class="btn-success" id="btnMasterCard" onclick="app.toggleMasterFlashcard()">✓ Đánh dấu đã thuộc</button>
+            <button class="btn-secondary" onclick="app.nextFlashcard()">Thẻ sau →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Traps & Cheat Sheet -->
+      <section class="view" id="view-traps">
+        <div class="page-header">
+          <div>
+            <h1>Bẫy thường gặp & Cheat Sheet</h1>
+            <p class="subtitle">Tổng hợp những điểm dễ nhầm nhất trong đề thi trắc nghiệm và tự luận Java OOP.</p>
+          </div>
+          <div class="header-actions">
+            <input type="search" id="trapSearch" class="search-input" placeholder="Tìm từ khóa (vd: static, equals, super)..." oninput="app.renderTraps()" />
+          </div>
+        </div>
+
+        <div class="traps-grid" id="trapsGrid"></div>
+      </section>
+
+      <!-- View: Essay Exams & Templates -->
+      <section class="view" id="view-essays">
+        <div class="page-header">
+          <div>
+            <h1>50 Đề tự luận & Khung Code Java chuẩn</h1>
+            <p class="subtitle">Giải 2 đề gốc và 48 đề phát triển theo cùng 1 cấu trúc code — đi thi chỉ cần thay tên lớp, thuộc tính và công thức.</p>
+          </div>
+          <div class="header-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="essayFilter" class="select-input" style="width:auto;" onchange="app.renderEssays()">
+              <option value="all">Tất cả (50 đề + Khung)</option>
+              <option value="goc">Đề gốc & Khung chuẩn</option>
+              <option value="Số học">Câu 1: Dạng Số học</option>
+              <option value="Mảng">Câu 1: Dạng Mảng</option>
+            </select>
+            <input type="search" id="essaySearch" class="search-input" style="min-width:220px;" placeholder="Tìm tên lớp (vd: XeKhach, SinhVien)..." oninput="app.renderEssays()" />
+          </div>
+        </div>
+
+        <div class="theory-layout">
+          <div class="topic-tabs essay-tabs-scroll" id="essayTabs"></div>
+          <div class="topic-content card" id="essayContent"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="essays50.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
