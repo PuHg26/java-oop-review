@@ -764,114 +764,141 @@ System.out.println((s1 == s2) + " " + s1.equals(s2));`,
     {
       id: "template",
       title: "★ Khung Code Chuẩn (Template)",
-      shortDesc: "Cấu trúc dùng chung cho mọi đề — đi thi chỉ cần thay tên lớp, 4 thuộc tính & công thức",
-      prompt1: "Câu 1 thường có 2 dạng: (A) Nhập số nguyên dương X, kiểm tra tính chất + tính tổng; hoặc (B) Nhập mảng N phần tử, hiển thị + tìm Max/Min/Tổng.",
-      prompt2: "Câu 2 luôn có cấu trúc: Xây dựng lớp [TenLop] với 4 thuộc tính, 2 constructor, getter/setter, 1 hàm tính toán, nhap(), hienThi(). Trong main: nhập 3 đối tượng, hiển thị tất cả, tìm Max/Min và in ra.",
-      code1Title: "Khung Câu 1 (Dạng A: Số nguyên dương X | Dạng B: Mảng N phần tử)",
-      code1: `import java.util.Scanner;
+      shortDesc: "Chỉ rõ 100% chỗ nào GIỮ NGUYÊN và chỗ nào CẦN THAY theo đề — học thuộc 1 khung dùng cho mọi đề",
+      prompt1: "Dạng 1A: Nhập số nguyên dương X, kiểm tra tính chất + tính tổng/đếm.\nDạng 1B: Nhập số nguyên dương N và mảng N phần tử, hiển thị + tìm Max/Min.",
+      prompt2: "Mọi chỗ không có chú thích [THAY] là GIỮ NGUYÊN 100% cho mọi đề (XeKhach, GiaoVien, SinhVien, SanPham...).",
+      code1Title: "Khung Câu 1 — GIỮ NGUYÊN vs [THAY]",
+      code1: `import java.util.Scanner; // GIỮ NGUYÊN
 
-public class Cau1 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+public class Cau1 { // GIỮ NGUYÊN
+    public static void main(String[] args) { // GIỮ NGUYÊN
+        Scanner sc = new Scanner(System.in); // GIỮ NGUYÊN
 
-        // === DẠNG A: NHẬP SỐ NGUYÊN DƯƠNG X ===
-        System.out.print("Nhap so nguyen duong X: ");
-        int x = sc.nextInt();
-        // 1. Kiểm tra điều kiện (số hoàn hảo / số nguyên tố / đối xứng...)
-        // 2. Tính tổng theo yêu cầu (tổng số lẻ < X / tổng ước...)
-        // 3. System.out.println(...) hiển thị kết quả
+        // === DẠNG 1A: NHẬP SỐ NGUYÊN DƯƠNG X ===
+        System.out.print("Nhap so nguyen duong X: "); // GIỮ NGUYÊN
+        int x = sc.nextInt(); // GIỮ NGUYÊN
+        // [THAY 1]: Thuật toán kiểm tra (hoàn hảo / nguyên tố / đối xứng / chính phương)
+        // [THAY 2]: Vòng lặp tính tổng hoặc đếm theo đề
 
-        // === DẠNG B: NHẬP MẢNG N PHẦN TỬ ===
-        System.out.print("Nhap so phan tu N: ");
-        int n = sc.nextInt();
-        double[] a = new double[n]; // hoặc int[] tùy đề
-        for (int i = 0; i < n; i++) {
-            System.out.print("a[" + i + "] = ");
-            a[i] = sc.nextDouble();
+        // === DẠNG 1B: NHẬP MẢNG N PHẦN TỬ ===
+        System.out.print("Nhap so nguyen duong N: "); // GIỮ NGUYÊN
+        int n = sc.nextInt(); // GIỮ NGUYÊN
+        /* [THAY 1: Kiểu mảng] */ double[] a = new double[n]; // Dùng int[] nếu đề là số nguyên
+        for (int i = 0; i < n; i++) { // GIỮ NGUYÊN
+            System.out.print("a[" + i + "] = "); // GIỮ NGUYÊN
+            a[i] = sc.nextDouble(); // [THAY nếu mảng int -> đổi thành sc.nextInt()]
         }
-        // Hiển thị mảng + Tìm max/min (gán max = a[0] rồi duyệt for)
+        System.out.print("Mang vua nhap: "); // GIỮ NGUYÊN
+        /* [THAY 2: Kiểu kq] */ double kq = a[0]; // GIỮ NGUYÊN
+        for (int i = 0; i < n; i++) { // GIỮ NGUYÊN
+            System.out.print(a[i] + "  "); // GIỮ NGUYÊN
+            if (a[i] > kq) kq = a[i]; // [THAY: tìm Max dùng >, tìm Min dùng <]
+        }
+        System.out.println("\\nKet qua: " + kq); // GIỮ NGUYÊN
     }
 }`,
-      code2Title: "Khung Câu 2 (Thay chỗ [IN HOA] theo đúng đề bài)",
-      code2: `import java.util.Scanner;
+      code2Title: "Khung Câu 2 — GIỮ NGUYÊN vs 6 chỗ [THAY]",
+      code2: `import java.util.Scanner; // GIỮ NGUYÊN
 
-class [TEN_LOP] {
-    // 1. Khai báo 4 thuộc tính (private)
-    private String [thuocTinh1];
-    private String [thuocTinh2];
-    private int [thuocTinh3];
-    private float [thuocTinh4];
+class /* [THAY 1: Tên lớp, vd: GiaoVien] */ {
 
-    // 2. Hai toán tử tạo lập (Constructor)
-    public [TEN_LOP]() {}
+    // === [THAY 2: 4 thuộc tính private đúng tên & kiểu trong đề] ===
+    private String /* tt1 */;
+    private String /* tt2 */;
+    private int    /* tt3 */;
+    private float  /* tt4 */;
 
-    public [TEN_LOP](String [t1], String [t2], int [t3], float [t4]) {
-        this.[thuocTinh1] = [t1];
-        this.[thuocTinh2] = [t2];
-        this.[thuocTinh3] = [t3];
-        this.[thuocTinh4] = [t4];
+    // === 2 Toán tử tạo lập ===
+    public /* [THAY 1: Tên lớp] */() {} // GIỮ NGUYÊN cấu trúc
+
+    public /* [THAY 1: Tên lớp] */(String a, String b, int c, float d) { // [THAY kiểu khớp 4 thuộc tính]
+        this./* tt1 */ = a;
+        this./* tt2 */ = b;
+        this./* tt3 */ = c;
+        this./* tt4 */ = d;
     }
 
-    // 3. Getter & Setter cho từng thuộc tính
-    public String get[ThuocTinh1]() { return [thuocTinh1]; }
-    public void set[ThuocTinh1](String [t1]) { this.[thuocTinh1] = [t1]; }
-    // (Làm tương tự cho 3 thuộc tính còn lại...)
+    // === Getter & Setter (lặp lại y hệt cho cả 4 thuộc tính) ===
+    public String getTt1() { return /* tt1 */; }
+    public void setTt1(String a) { this./* tt1 */ = a; }
+    // ... làm tương tự cho tt2, tt3, tt4
 
-    // 4. Phương thức tính toán (thuế / lương / thành tiền / ĐTB...)
-    public float [tinhGiaTri]() {
-        return [CONG_THUC];
+    // === Phương thức tính toán ===
+    public float /* [THAY 3: Tên hàm, vd: tinhLuong] */() {
+        return /* [THAY 4: Công thức, vd: heSoLuong * 1490000] */;
     }
 
-    // 5. Nhập thông tin (Dùng Integer.parseInt / Float.parseFloat để KHÔNG BỊ TRÔI LỆNH)
+    // === Nhập thông tin (GIỮ NGUYÊN parseLine để KHÔNG BỊ TRÔI LỆNH) ===
     public void nhap(Scanner sc) {
-        System.out.print("Nhap [thuocTinh1]: ");
-        this.[thuocTinh1] = sc.nextLine();
-        System.out.print("Nhap [thuocTinh2]: ");
-        this.[thuocTinh2] = sc.nextLine();
-        System.out.print("Nhap [thuocTinh3]: ");
-        this.[thuocTinh3] = Integer.parseInt(sc.nextLine());
-        System.out.print("Nhap [thuocTinh4]: ");
-        this.[thuocTinh4] = Float.parseFloat(sc.nextLine());
+        System.out.print("Nhap ...: ");
+        this./* tt1 */ = sc.nextLine();                   // String -> giữ sc.nextLine()
+        System.out.print("Nhap ...: ");
+        this./* tt2 */ = sc.nextLine();                   // String -> giữ sc.nextLine()
+        System.out.print("Nhap ...: ");
+        this./* tt3 */ = Integer.parseInt(sc.nextLine()); // int    -> giữ Integer.parseInt(...)
+        System.out.print("Nhap ...: ");
+        this./* tt4 */ = Float.parseFloat(sc.nextLine()); // float  -> giữ Float.parseFloat(...)
     }
 
-    // 6. Hiển thị thông tin
+    // === Hiển thị thông tin (GIỮ NGUYÊN cấu trúc) ===
     public void hienThi() {
-        System.out.println(
-            [thuocTinh1] + " | " + [thuocTinh2] + " | " +
-            [thuocTinh3] + " | " + [thuocTinh4] + " | KQ: " + [tinhGiaTri]()
-        );
+        System.out.println(/* tt1 */ + " | " + /* tt2 */ + " | " + /* tt3 */ + " | " + /* tt4 */ + " | KQ: " + /* [THAY 3] */());
     }
 }
 
-public class Main {
+public class Main { // GIỮ NGUYÊN khung bên dưới, chỉ thay [Tên lớp], [Hàm so sánh], [Dấu > hoặc <]
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        [TEN_LOP][] ds = new [TEN_LOP][3];
+        Scanner sc = new Scanner(System.in); // GIỮ NGUYÊN
+        /* [THAY 1] */[] ds = new /* [THAY 1] */[3]; // GIỮ NGUYÊN số 3
 
-        // Nhập 3 đối tượng
+        // 1. Nhập 3 đối tượng (GIỮ NGUYÊN)
         for (int i = 0; i < 3; i++) {
-            System.out.println("--- Nhap thong tin thu " + (i + 1) + " ---");
-            ds[i] = new [TEN_LOP]();
+            System.out.println("--- Nhap thu " + (i + 1) + " ---");
+            ds[i] = new /* [THAY 1] */();
             ds[i].nhap(sc);
         }
 
-        // Hiển thị danh sách
+        // 2. Hiển thị danh sách (GIỮ NGUYÊN)
         System.out.println("=== DANH SACH ===");
         for (int i = 0; i < 3; i++) {
             ds[i].hienThi();
         }
 
-        // Tìm đối tượng có giá trị lớn nhất (>) hoặc nhỏ nhất (<)
-        [TEN_LOP] ketQua = ds[0];
-        for (int i = 1; i < 3; i++) {
-            if (ds[i].[tinhGiaTri]() > ketQua.[tinhGiaTri]()) { // Đổi > thành < nếu tìm min
-                ketQua = ds[i];
+        // 3. Tìm đối tượng Max hoặc Min
+        /* [THAY 1] */ kq = ds[0]; // GIỮ NGUYÊN
+        for (int i = 1; i < 3; i++) { // GIỮ NGUYÊN
+            // [THAY 5]: So sánh bằng hàm tính (vd: tinhLuong()) hoặc getter (vd: getGiaVe())
+            // [THAY 6]: Đề hỏi CAO NHẤT dùng > | Đề hỏi THẤP NHẤT dùng <
+            if (ds[i]./* [THAY 5] */ > kq./* [THAY 5] */) {
+                kq = ds[i]; // GIỮ NGUYÊN
             }
         }
-        System.out.println("=== KET QUA TIM KIEM ===");
-        ketQua.hienThi();
+        System.out.println("=== KET QUA TIM KIEM ==="); // GIỮ NGUYÊN
+        kq.hienThi(); // GIỮ NGUYÊN
     }
-}`
+}`,
+      guideHtml: `
+        <div class="topic-section" style="margin-top:20px;">
+          <h3>Bảng tóm tắt 6 chỗ cần thay khi vào phòng thi</h3>
+          <table class="compare-table">
+            <thead>
+              <tr><th>Chỗ cần thay</th><th>Ví dụ Đề XeKhach</th><th>Ví dụ Đề GiaoVien</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>1. Tên lớp</b></td><td><code>XeKhach</code></td><td><code>GiaoVien</code></td></tr>
+              <tr><td><b>2. 4 thuộc tính</b></td><td><code>String bienSo, taiXe; int soCho; float giaVe;</code></td><td><code>String hoTen, donVi; int namSinh; float heSoLuong;</code></td></tr>
+              <tr><td><b>3. Tên hàm tính</b></td><td><code>tinhThue()</code></td><td><code>tinhLuong()</code></td></tr>
+              <tr><td><b>4. Công thức</b></td><td><code>giaVe * 0.05f</code></td><td><code>heSoLuong * 1490000</code></td></tr>
+              <tr><td><b>5. Tiêu chí so sánh</b></td><td><code>getGiaVe()</code></td><td><code>tinhLuong()</code></td></tr>
+              <tr><td><b>6. Dấu &gt; hay &lt;</b></td><td><code>&lt;</code> (giá vé thấp nhất)</td><td><code>&gt;</code> (lương cao nhất)</td></tr>
+            </tbody>
+          </table>
+          <div class="explanation-box" style="margin-top:12px;">
+            <strong>2 quy tắc sống còn để không mất điểm:</strong><br>
+            1. Luôn dùng <code>Integer.parseInt(sc.nextLine())</code> / <code>Float.parseFloat(sc.nextLine())</code> thay vì <code>sc.nextInt()</code> để <strong>không bị trôi lệnh</strong>.<br>
+            2. Trong vòng <code>for</code> nhập mảng, luôn nhớ dòng <code>ds[i] = new TenLop();</code> trước khi gọi <code>ds[i].nhap(sc);</code> để <strong>không bị lỗi NullPointerException</strong>.
+          </div>
+        </div>`
     },
     {
       id: "de-goc-1",

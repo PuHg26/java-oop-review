@@ -787,6 +787,7 @@ const app = {
           </div>
         </div>
       </div>
+      ${item.guideHtml || ""}
     `;
   },
 
