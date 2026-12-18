@@ -869,10 +869,29 @@ const app = {
       return;
     }
 
-    // Judge0 CE lưu file mặc định là Main.java -> đổi public class <TênKhác> thành public class Main nếu cần
-    let sourceCode = rawCode;
-    if (!/public\s+class\s+Main\b/.test(sourceCode)) {
-      sourceCode = sourceCode.replace(/public\s+class\s+[A-Za-z_]\w*/, "public class Main");
+    // Xử lý tương thích Judge0 CE (file Main.java):
+    // 1. Sửa dấu ngoặc kép thông minh (nếu copy từ Word/Zalo) & bỏ dòng package ...;
+    let sourceCode = rawCode
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'")
+      .replace(/^\uFEFF/, "")
+      .replace(/^\s*package\s+[^;]+;\s*/gm, "");
+
+    // 2. Tự thêm import java.util.Scanner; nếu người dùng có dùng Scanner mà quên import
+    if (/\bScanner\b/.test(sourceCode) && !/import\s+java\.util\.(\*|Scanner)\s*;/.test(sourceCode)) {
+      sourceCode = "import java.util.Scanner;\n" + sourceCode;
+    }
+
+    // 3. Nếu chưa có class Main, giữ nguyên tên lớp & constructor gốc rồi tạo cầu nối Main.main()
+    if (!/\bclass\s+Main\b/.test(sourceCode)) {
+      const pubMatch = sourceCode.match(/\bpublic\s+class\s+([A-Za-z_]\w*)/);
+      if (pubMatch) {
+        const clsName = pubMatch[1];
+        sourceCode = sourceCode.replace(/\bpublic\s+class\s+([A-Za-z_]\w*)/, "class $1");
+        if (/\bpublic\s+static\s+void\s+main\s*\(/.test(sourceCode)) {
+          sourceCode += `\n\npublic class Main {\n    public static void main(String[] args) {\n        ${clsName}.main(args);\n    }\n}`;
+        }
+      }
     }
 
     resEl.classList.remove("hidden");
@@ -905,6 +924,9 @@ const app = {
       }
       if (data.stderr) {
         html += `<div style="margin-top:6px;"><strong>Lỗi khi chạy (Runtime):</strong></div><pre style="margin:4px 0; color:#fca5a5;">${this.escapeHtml(data.stderr)}</pre>`;
+        if (/NoSuchElementException|InputMismatchException|NumberFormatException/.test(data.stderr)) {
+          html += `<div style="margin-top:6px; color:#fbbf24;">💡 Gợi ý: Lỗi này thường do ô <strong>Input đầu vào</strong> đang trống hoặc sai kiểu dữ liệu. Hãy bấm nút <strong>"📋 Điền Input mẫu"</strong> rồi bấm chạy lại!</div>`;
+        }
       }
       if (data.stdout !== null && data.stdout !== undefined && data.stdout !== "") {
         html += `<div style="margin-top:6px;"><strong>Kết quả màn hình (Output):</strong></div><pre style="margin:4px 0; color:#86efac;">${this.escapeHtml(data.stdout)}</pre>`;
