@@ -728,7 +728,7 @@ const app = {
 
       <div class="topic-section">
         <h3>Câu 1</h3>
-        <p style="margin-bottom:10px;">${this.escapeHtml(item.prompt1)}</p>
+        <div class="exam-prompt" style="margin-bottom:12px; line-height:1.7;">${this.formatExamPrompt(item.prompt1)}</div>
         ${
           item.spec
             ? `<div style="margin-bottom:12px;">
@@ -736,8 +736,10 @@ const app = {
                 <textarea id="editor-q1" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 1 vào đây..."></textarea>
                 <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
                   <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(1)">✅ Kiểm tra Câu 1</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('hint-q1')">💡 Gợi ý cách làm</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q1')">👁️ Hiện / Ẩn code mẫu Câu 1</button>
                 </div>
+                <div id="hint-q1" class="explanation-box hidden">${item.hint1 || ""}</div>
                 <div id="check-res-1" class="check-results hidden"></div>
               </div>`
             : ""
@@ -757,7 +759,7 @@ const app = {
 
       <div class="topic-section">
         <h3>Câu 2</h3>
-        <p style="margin-bottom:10px;">${this.escapeHtml(item.prompt2)}</p>
+        <div class="exam-prompt" style="margin-bottom:12px; line-height:1.7;">${this.formatExamPrompt(item.prompt2)}</div>
         ${
           item.spec
             ? `<div style="margin-bottom:12px;">
@@ -765,8 +767,10 @@ const app = {
                 <textarea id="editor-q2" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 2 (class ${item.spec.cls} + Main) vào đây..."></textarea>
                 <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
                   <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(2)">✅ Kiểm tra Câu 2</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('hint-q2')">💡 Gợi ý cách làm</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q2')">👁️ Hiện / Ẩn code mẫu Câu 2</button>
                 </div>
+                <div id="hint-q2" class="explanation-box hidden">${item.hint2 || ""}</div>
                 <div id="check-res-2" class="check-results hidden"></div>
               </div>`
             : ""
@@ -784,6 +788,19 @@ const app = {
         </div>
       </div>
     `;
+  },
+
+  formatExamPrompt(text) {
+    return this.escapeHtml(text)
+      .split("\n")
+      .map((line) => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("+")) {
+          return `<div style="padding-left:20px; margin:4px 0;">${trimmed}</div>`;
+        }
+        return `<p style="text-indent:20px; margin:6px 0;">${trimmed}</p>`;
+      })
+      .join("");
   },
 
   handleEditorTab(e) {

@@ -3,7 +3,8 @@
   const q1Templates = {
     hoanHao_tongLe: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương X. Kiểm tra X có phải là số hoàn hảo hay không. Tính tổng các số nguyên dương lẻ nhỏ hơn X.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương X. Kiểm tra xem X có phải là số hoàn hảo hay không. Tính tổng các số nguyên dương lẻ nhỏ hơn X. Hiển thị các kết quả ra màn hình.",
+      hint: "• Số hoàn hảo là số có tổng các ước thực sự (1..X/2) bằng chính nó (vd: 6 = 1 + 2 + 3).<br>• Dùng vòng <code>for (int i = 1; i &lt;= x / 2; i++)</code> kiểm tra <code>x % i == 0</code> để cộng dồn ước.<br>• Dùng vòng <code>for (int i = 1; i &lt; x; i += 2)</code> để tính tổng các số lẻ nhỏ hơn X.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -26,7 +27,8 @@ public class Cau1 {
     },
     mangThuc_max: {
       tag: "Mảng",
-      prompt: "Nhập số nguyên dương N và mảng gồm N số thập phân. Hiển thị mảng vừa nhập và tìm phần tử lớn nhất.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N, sau đó nhập một mảng gồm N phần tử là các số thập phân. Hiển thị mảng vừa nhập. Tìm phần tử lớn nhất trong mảng vừa nhập, hiển thị kết quả ra màn hình.",
+      hint: "• Khai báo mảng số thập phân: <code>double[] a = new double[n];</code> và nhập bằng <code>sc.nextDouble()</code>.<br>• Tìm Max: gán <code>double max = a[0];</code> rồi duyệt <code>for</code>, nếu <code>a[i] &gt; max</code> thì cập nhật <code>max = a[i]</code>.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -53,7 +55,8 @@ public class Cau1 {
     },
     nguyenTo_demUoc: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương X. Kiểm tra X có phải là số nguyên tố hay không và đếm số ước của X.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương X. Kiểm tra xem X có phải là số nguyên tố hay không. Đếm xem X có bao nhiêu ước số nguyên dương. Hiển thị các kết quả ra màn hình.",
+      hint: "• Duyệt <code>i</code> từ <code>1</code> đến <code>X</code>, nếu <code>X % i == 0</code> thì tăng <code>demUoc++</code>.<br>• Số nguyên tố là số có đúng <code>demUoc == 2</code> (chỉ chia hết cho 1 và chính nó).",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -73,7 +76,8 @@ public class Cau1 {
     },
     mangNguyen_tongChanTBC: {
       tag: "Mảng",
-      prompt: "Nhập số nguyên dương N và mảng N số nguyên. Hiển thị mảng, tính tổng các số chẵn và trung bình cộng.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N, sau đó nhập một mảng gồm N phần tử là các số nguyên. Hiển thị mảng vừa nhập. Tính tổng các phần tử chẵn và trung bình cộng của mảng, hiển thị các kết quả ra màn hình.",
+      hint: "• Khai báo <code>int[] a = new int[n];</code>.<br>• Trong vòng lặp cộng dồn <code>tong += a[i]</code> và kiểm tra <code>if (a[i] % 2 == 0) tongChan += a[i]</code>.<br>• Trung bình cộng nhớ ép kiểu <code>(double) tong / n</code> để không bị chia nguyên mất phần thập phân.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -100,7 +104,8 @@ public class Cau1 {
     },
     doiXung_tongChuSo: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương X. Kiểm tra X có phải số đối xứng không và tính tổng các chữ số của X.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương X. Kiểm tra xem X có phải là số đối xứng hay không. Tính tổng các chữ số của X. Hiển thị các kết quả ra màn hình.",
+      hint: "• Dùng biến tạm <code>temp = x</code> và vòng <code>while (temp &gt; 0)</code>.<br>• Lấy chữ số cuối: <code>d = temp % 10</code>, ghép số đảo: <code>dao = dao * 10 + d</code>, cộng <code>tongCS += d</code>, rồi <code>temp /= 10</code>.<br>• Nếu <code>x == dao</code> thì là số đối xứng.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -123,7 +128,8 @@ public class Cau1 {
     },
     chinhPhuong_tongChan: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương X. Kiểm tra X có phải số chính phương không và tính tổng các số chẵn <= X.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương X. Kiểm tra xem X có phải là số chính phương hay không. Tính tổng các số nguyên dương chẵn nhỏ hơn hoặc bằng X. Hiển thị các kết quả ra màn hình.",
+      hint: "• Số chính phương: lấy <code>int can = (int) Math.sqrt(x);</code> rồi kiểm tra <code>can * can == x</code>.<br>• Tổng các số chẵn: duyệt <code>for (int i = 2; i &lt;= x; i += 2)</code>.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -143,7 +149,8 @@ public class Cau1 {
     },
     mangThuc_minDemDuong: {
       tag: "Mảng",
-      prompt: "Nhập mảng N số thập phân. Hiển thị mảng, tìm phần tử nhỏ nhất và đếm số phần tử dương.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N, sau đó nhập một mảng gồm N phần tử là các số thập phân. Hiển thị mảng vừa nhập. Tìm phần tử nhỏ nhất và đếm số phần tử dương trong mảng, hiển thị các kết quả ra màn hình.",
+      hint: "• Gán <code>double min = a[0];</code> và <code>int demDuong = 0;</code>.<br>• Duyệt mảng: nếu <code>v &lt; min</code> thì cập nhật <code>min</code>; nếu <code>v &gt; 0</code> thì <code>demDuong++</code>.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -173,7 +180,8 @@ public class Cau1 {
     },
     giaiThua_tongNghichDao: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương N. Tính N! (giai thừa) và tổng S = 1 + 1/2 + ... + 1/N.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N. Tính N! (giai thừa của N) và tổng S = 1 + 1/2 + ... + 1/N. Hiển thị các kết quả ra màn hình.",
+      hint: "• Dùng <code>long gt = 1;</code> (tránh tràn số) và <code>double s = 0;</code>.<br>• Duyệt <code>i</code> từ <code>1</code> đến <code>N</code>: <code>gt *= i;</code> và <code>s += 1.0 / i;</code> (lưu ý dùng <code>1.0</code> chứ không dùng <code>1 / i</code>).",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -195,7 +203,8 @@ public class Cau1 {
     },
     mangNguyen_chiaHet3Va5: {
       tag: "Mảng",
-      prompt: "Nhập mảng N số nguyên. Hiển thị mảng, đếm các số chia hết cho 3 hoặc 5 và tìm giá trị lớn nhất.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N, sau đó nhập một mảng gồm N phần tử là các số nguyên. Hiển thị mảng vừa nhập. Đếm các phần tử chia hết cho 3 hoặc 5 và tìm phần tử lớn nhất trong mảng, hiển thị các kết quả ra màn hình.",
+      hint: "• Điều kiện chia hết cho 3 hoặc 5: <code>if (v % 3 == 0 || v % 5 == 0) dem++;</code>.<br>• Tìm Max bằng cách gán <code>max = a[0]</code> rồi so sánh từng phần tử.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -224,7 +233,8 @@ public class Cau1 {
     },
     fibonacci_tong: {
       tag: "Số học",
-      prompt: "Nhập số nguyên dương N. In ra N số Fibonacci đầu tiên và tính tổng của chúng.",
+      prompt: "Viết chương trình cho phép người dùng nhập từ bàn phím một số nguyên dương N. In ra N số Fibonacci đầu tiên và tính tổng của chúng. Hiển thị kết quả ra màn hình.",
+      hint: "• Khởi tạo <code>long a = 1, b = 1, tong = 0;</code>.<br>• Mỗi bước trong vòng <code>for (1..N)</code>: in <code>a</code>, cộng <code>tong += a</code>, tính số kế tiếp <code>c = a + b</code>, rồi dời <code>a = b; b = c;</code>.",
       code: `import java.util.Scanner;
 
 public class Cau1 {
@@ -1252,8 +1262,25 @@ public class Main {
 
   const generatedEssays = examSpecs.map((spec) => {
     const q1 = q1Templates[spec.q1Key];
-    const fieldsList = spec.fields.map((f) => `${f.name} (${f.type})`).join(", ");
+    const fieldNamesOnly = spec.fields.map((f) => f.name).join(", ");
+    const ctorParams = spec.fields.map((f) => `${f.type} ${f.name}`).join(", ");
+    const labelsList = spec.fields.map((f) => f.label.toLowerCase()).join(", ");
     const modeText = spec.mode === "min" ? "thấp nhất" : "cao nhất";
+    const vnSubject = spec.vnName;
+
+    const prompt2Formatted =
+      `Xây dựng lớp ${spec.cls} gồm các thuộc tính: ${fieldNamesOnly} và các phương thức:\n` +
+      `    + Các toán tử tạo lập: public ${spec.cls}(){}; public ${spec.cls}(${ctorParams}){}\n` +
+      `    + Phương thức: thiết lập từng thuộc tính, lấy giá trị từng thuộc tính; ${spec.calcName}() (${spec.calcLabel.toLowerCase()} = ${spec.formula}); nhập thông tin (bao gồm: ${labelsList}); hiển thị thông tin (bao gồm: ${labelsList}, ${spec.calcLabel.toLowerCase()}).\n` +
+      `Tại chương trình chính: Cho phép người dùng nhập thông tin của 3 ${vnSubject}. Hiển thị thông tin của các ${vnSubject} đó. Tìm ${vnSubject} có ${spec.searchLabel} ${modeText} rồi thông báo ra màn hình thông tin của ${vnSubject} đó.`;
+
+    const hint2 =
+      `• Khai báo 4 thuộc tính <code>private</code>: <code>${fieldNamesOnly}</code>.<br>` +
+      `• Viết đủ 2 constructor: <code>public ${spec.cls}() {}</code> và <code>public ${spec.cls}(${ctorParams})</code>.<br>` +
+      `• Công thức <code>${spec.calcName}()</code>: <code>return ${spec.formula};</code><br>` +
+      `• Trong <code>nhap(Scanner sc)</code>: luôn dùng <code>Integer.parseInt(sc.nextLine())</code> / <code>Float.parseFloat(sc.nextLine())</code> để không bị trôi lệnh.<br>` +
+      `• Trong <code>main</code>: tạo mảng <code>${spec.cls}[] ds = new ${spec.cls}[3];</code>, nhớ <code>ds[i] = new ${spec.cls}();</code> trước khi gọi <code>ds[i].nhap(sc);</code>.`;
+
     return {
       id: spec.id,
       badge: spec.badge,
@@ -1261,7 +1288,9 @@ public class Main {
       title: `${spec.badge}: ${spec.cls}`,
       shortDesc: `Câu 1: ${q1.tag} | Câu 2: Lớp ${spec.cls} (tìm ${spec.searchLabel} ${modeText})`,
       prompt1: q1.prompt,
-      prompt2: `Xây dựng lớp ${spec.cls} gồm các thuộc tính: ${fieldsList}; 2 constructor (rỗng & đầy đủ tham số); getter/setter; phương thức ${spec.calcName}(); nhap(); hienThi(). Tại main: nhập 3 đối tượng, hiển thị danh sách và tìm đối tượng có ${spec.searchLabel} ${modeText}.`,
+      prompt2: prompt2Formatted,
+      hint1: q1.hint,
+      hint2: hint2,
       code1Title: `Cau1.java (${spec.badge})`,
       code1: q1.code,
       code2Title: `Main.java — Lớp ${spec.cls} (${spec.badge})`,
