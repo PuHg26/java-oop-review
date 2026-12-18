@@ -732,14 +732,19 @@ const app = {
         ${
           item.spec
             ? `<div style="margin-bottom:12px;">
-                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 1 để kiểm tra:</label>
+                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 1 để kiểm tra & chạy thử:</label>
                 <textarea id="editor-q1" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 1 vào đây..."></textarea>
+                <label style="display:block; font-weight:600; font-size:0.84rem; margin-top:8px;">⌨️ Input đầu vào cho Scanner (mỗi giá trị 1 dòng hoặc cách nhau khoảng trắng):</label>
+                <textarea id="stdin-q1" class="stdin-editor" placeholder="Ví dụ: 6 (hoặc 4 rồi 2.5 7.1 3.0 9.8)"></textarea>
                 <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
-                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(1)">✅ Kiểm tra Câu 1</button>
+                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.runJavaCode(1)">▶ Chạy thử Java</button>
+                  <button class="btn-success" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(1)">✅ Kiểm tra cấu trúc</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.fillSampleStdin(1)">📋 Điền Input mẫu</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('hint-q1')">💡 Gợi ý cách làm</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q1')">👁️ Hiện / Ẩn code mẫu Câu 1</button>
                 </div>
                 <div id="hint-q1" class="explanation-box hidden">${item.hint1 || ""}</div>
+                <div id="run-res-1" class="run-results hidden"></div>
                 <div id="check-res-1" class="check-results hidden"></div>
               </div>`
             : ""
@@ -763,14 +768,19 @@ const app = {
         ${
           item.spec
             ? `<div style="margin-bottom:12px;">
-                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 2 (Lớp ${item.spec.cls}) để kiểm tra:</label>
+                <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">✍️ Tự viết / dán code Câu 2 (Lớp ${item.spec.cls}) để kiểm tra & chạy thử:</label>
                 <textarea id="editor-q2" class="code-editor" onkeydown="app.handleEditorTab(event)" placeholder="Dán hoặc tự gõ code Java Câu 2 (class ${item.spec.cls} + Main) vào đây..."></textarea>
+                <label style="display:block; font-weight:600; font-size:0.84rem; margin-top:8px;">⌨️ Input đầu vào cho 3 đối tượng (mỗi thuộc tính 1 dòng):</label>
+                <textarea id="stdin-q2" class="stdin-editor" placeholder="Bấm 'Điền Input mẫu' để tự điền nhanh 12 dòng cho 3 đối tượng..."></textarea>
                 <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
-                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(2)">✅ Kiểm tra Câu 2</button>
+                  <button class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.runJavaCode(2)">▶ Chạy thử Java</button>
+                  <button class="btn-success" style="padding:8px 14px; font-size:0.86rem;" onclick="app.checkUserCode(2)">✅ Kiểm tra cấu trúc</button>
+                  <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.fillSampleStdin(2)">📋 Điền Input mẫu</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('hint-q2')">💡 Gợi ý cách làm</button>
                   <button class="btn-secondary" style="padding:8px 14px; font-size:0.86rem;" onclick="app.toggleOutput('sample-q2')">👁️ Hiện / Ẩn code mẫu Câu 2</button>
                 </div>
                 <div id="hint-q2" class="explanation-box hidden">${item.hint2 || ""}</div>
+                <div id="run-res-2" class="run-results hidden"></div>
                 <div id="check-res-2" class="check-results hidden"></div>
               </div>`
             : ""
@@ -812,6 +822,99 @@ const app = {
       const end = el.selectionEnd;
       el.value = el.value.substring(0, start) + "    " + el.value.substring(end);
       el.selectionStart = el.selectionEnd = start + 4;
+    }
+  },
+
+  fillSampleStdin(part) {
+    const item = (window.OOP_DATA.essays || []).find((e) => e.id === this.currentEssayId);
+    const stdinEl = document.getElementById(`stdin-q${part}`);
+    if (!item || !item.spec || !stdinEl) return;
+
+    if (part === 1) {
+      const k = item.spec.q1Key;
+      if (k === "mangThuc_max" || k === "mangThuc_minDemDuong") {
+        stdinEl.value = "4\n2.5\n7.8\n-1.2\n5.4";
+      } else if (k === "mangNguyen_tongChanTBC" || k === "mangNguyen_chiaHet3Va5") {
+        stdinEl.value = "5\n3\n10\n15\n4\n9";
+      } else if (k === "doiXung_tongChuSo") {
+        stdinEl.value = "121";
+      } else if (k === "chinhPhuong_tongChan") {
+        stdinEl.value = "16";
+      } else {
+        stdinEl.value = "6";
+      }
+    } else {
+      const lines = [];
+      for (let i = 1; i <= 3; i++) {
+        item.spec.fields.forEach((f) => {
+          if (f.type === "int") lines.push(String(20 + i * 5));
+          else if (f.type === "float") lines.push(String((1.5 + i * 0.5).toFixed(1)));
+          else lines.push(`${f.name}_${i}`);
+        });
+      }
+      stdinEl.value = lines.join("\n");
+    }
+  },
+
+  async runJavaCode(part) {
+    const codeEl = document.getElementById(`editor-q${part}`);
+    const stdinEl = document.getElementById(`stdin-q${part}`);
+    const resEl = document.getElementById(`run-res-${part}`);
+    if (!codeEl || !resEl) return;
+
+    const rawCode = codeEl.value.trim();
+    if (!rawCode) {
+      resEl.classList.remove("hidden");
+      resEl.innerHTML = `<div class="run-status-err">❌ Bạn chưa nhập code Java để chạy thử.</div>`;
+      return;
+    }
+
+    // Judge0 CE lưu file mặc định là Main.java -> đổi public class <TênKhác> thành public class Main nếu cần
+    let sourceCode = rawCode;
+    if (!/public\s+class\s+Main\b/.test(sourceCode)) {
+      sourceCode = sourceCode.replace(/public\s+class\s+[A-Za-z_]\w*/, "public class Main");
+    }
+
+    resEl.classList.remove("hidden");
+    resEl.innerHTML = `<div>⏳ Đang biên dịch và chạy Java trên máy chủ...</div>`;
+
+    try {
+      const resp = await fetch("https://ce.judge0.com/submissions?base64_encoded=false&wait=true", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source_code: sourceCode,
+          language_id: 62,
+          stdin: stdinEl ? stdinEl.value : ""
+        })
+      });
+
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+
+      const data = await resp.json();
+      const statusDesc = data.status?.description || "Unknown";
+      const isOk = data.status?.id === 3;
+      const timeStr = data.time ? ` (${data.time}s)` : "";
+
+      let html = `<div class="${isOk ? "run-status-ok" : "run-status-err"}">${isOk ? "✅" : "❌"} Trạng thái: ${this.escapeHtml(statusDesc)}${timeStr}</div>`;
+
+      if (data.compile_output) {
+        html += `<div style="margin-top:6px;"><strong>Lỗi biên dịch:</strong></div><pre style="margin:4px 0; color:#fca5a5;">${this.escapeHtml(data.compile_output)}</pre>`;
+      }
+      if (data.stderr) {
+        html += `<div style="margin-top:6px;"><strong>Lỗi khi chạy (Runtime):</strong></div><pre style="margin:4px 0; color:#fca5a5;">${this.escapeHtml(data.stderr)}</pre>`;
+      }
+      if (data.stdout !== null && data.stdout !== undefined && data.stdout !== "") {
+        html += `<div style="margin-top:6px;"><strong>Kết quả màn hình (Output):</strong></div><pre style="margin:4px 0; color:#86efac;">${this.escapeHtml(data.stdout)}</pre>`;
+      } else if (isOk) {
+        html += `<div style="margin-top:6px; color:#94a3b8;">(Chương trình chạy xong nhưng không có dữ liệu in ra màn hình)</div>`;
+      }
+
+      resEl.innerHTML = html;
+    } catch (err) {
+      resEl.innerHTML = `<div class="run-status-err">❌ Không thể kết nối trình biên dịch online (${this.escapeHtml(err.message)}). Bạn vẫn có thể dùng nút "✅ Kiểm tra cấu trúc" offline!</div>`;
     }
   },
 
